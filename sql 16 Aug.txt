@@ -1,0 +1,349 @@
+sql 16 Aug
+
+desc fruits;
++--------------+--------------+------+-----+---------+-------+
+| Field        | Type         | Null | Key | Default | Extra |
++--------------+--------------+------+-----+---------+-------+
+| id           | int          | YES  |     | NULL    |       |
+| name         | varchar(15)  | YES  |     | NULL    |       |
+| colour       | varchar(10)  | YES  |     | NULL    |       |
+| weight       | decimal(6,3) | YES  |     | NULL    |       |
+| citrus_fruit | tinyint(1)   | YES  |     | NULL    |       |
++--------------+--------------+------+-----+---------+-------+
+5 rows in set (0.0058 sec)
+ MySQL  localhost:33060+ ssl  practice_aug  SQL > alter table fruits add constraint check (weight>250);
+ERROR: 3819: Check constraint 'fruits_chk_1' is violated.
+ MySQL  localhost:33060+ ssl  practice_aug  SQL > select * from fruits;
++----+--------+--------+--------+--------------+
+| id | name   | colour | weight | citrus_fruit |
++----+--------+--------+--------+--------------+
+|  1 | Apple  | Red    | 50.230 |            0 |
+|  2 | Orange | Orange | 30.230 |            1 |
+|  3 | Grape  | Black  | 60.230 |            0 |
++----+--------+--------+--------+--------------+
+3 rows in set (0.0015 sec)
+ MySQL  localhost:33060+ ssl  practice_aug  SQL > alter table fruits add constraint check (weight>30);
+Query OK, 3 rows affected (0.0843 sec)
+
+Records: 3  Duplicates: 0  Warnings: 0
+ MySQL  localhost:33060+ ssl  practice_aug  SQL > alter table fruits drop constraint fruits_chk_1;
+Query OK, 0 rows affected (0.0176 sec)
+
+Records: 0  Duplicates: 0  Warnings: 0
+ MySQL  localhost:33060+ ssl  practice_aug  SQL > alter table fruits add constraint check weight_check (weight>30);
+ERROR: 1064: You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'weight_check (weight>30)' at line 1
+ MySQL  localhost:33060+ ssl  practice_aug  SQL > alter table fruits add constraint weight_check check (weight>30);
+Query OK, 3 rows affected (0.0916 sec)
+
+Records: 3  Duplicates: 0  Warnings: 0
+ MySQL  localhost:33060+ ssl  practice_aug  SQL > desc fruits;
++--------------+--------------+------+-----+---------+-------+
+| Field        | Type         | Null | Key | Default | Extra |
++--------------+--------------+------+-----+---------+-------+
+| id           | int          | YES  |     | NULL    |       |
+| name         | varchar(15)  | YES  |     | NULL    |       |
+| colour       | varchar(10)  | YES  |     | NULL    |       |
+| weight       | decimal(6,3) | YES  |     | NULL    |       |
+| citrus_fruit | tinyint(1)   | YES  |     | NULL    |       |
++--------------+--------------+------+-----+---------+-------+
+5 rows in set (0.0044 sec)
+ MySQL  localhost:33060+ ssl  practice_aug  SQL > alter table fruits add column seeds varchar(3) default YES;
+ERROR: 1064: You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'YES' at line 1
+ MySQL  localhost:33060+ ssl  practice_aug  SQL > alter table fruits add column seeds varchar(3) default 'YES';
+Query OK, 0 rows affected (0.0281 sec)
+
+Records: 0  Duplicates: 0  Warnings: 0
+ MySQL  localhost:33060+ ssl  practice_aug  SQL > select * from fruits;
++----+--------+--------+--------+--------------+-------+
+| id | name   | colour | weight | citrus_fruit | seeds |
++----+--------+--------+--------+--------------+-------+
+|  1 | Apple  | Red    | 50.230 |            0 | YES   |
+|  2 | Orange | Orange | 30.230 |            1 | YES   |
+|  3 | Grape  | Black  | 60.230 |            0 | YES   |
++----+--------+--------+--------+--------------+-------+
+3 rows in set (0.0016 sec)
+ MySQL  localhost:33060+ ssl  practice_aug  SQL > alter table fruits alter seeds drop default;
+Query OK, 0 rows affected (0.0188 sec)
+
+Records: 0  Duplicates: 0  Warnings: 0
+ MySQL  localhost:33060+ ssl  practice_aug  SQL > select * from fruits;
++----+--------+--------+--------+--------------+-------+
+| id | name   | colour | weight | citrus_fruit | seeds |
++----+--------+--------+--------+--------------+-------+
+|  1 | Apple  | Red    | 50.230 |            0 | YES   |
+|  2 | Orange | Orange | 30.230 |            1 | YES   |
+|  3 | Grape  | Black  | 60.230 |            0 | YES   |
++----+--------+--------+--------+--------------+-------+
+3 rows in set (0.0012 sec)
+ MySQL  localhost:33060+ ssl  practice_aug  SQL > desc fruits;
++--------------+--------------+------+-----+---------+-------+
+| Field        | Type         | Null | Key | Default | Extra |
++--------------+--------------+------+-----+---------+-------+
+| id           | int          | YES  |     | NULL    |       |
+| name         | varchar(15)  | YES  |     | NULL    |       |
+| colour       | varchar(10)  | YES  |     | NULL    |       |
+| weight       | decimal(6,3) | YES  |     | NULL    |       |
+| citrus_fruit | tinyint(1)   | YES  |     | NULL    |       |
+| seeds        | varchar(3)   | YES  |     | NULL    |       |
++--------------+--------------+------+-----+---------+-------+
+6 rows in set (0.0044 sec)
+ MySQL  localhost:33060+ ssl  practice_aug  SQL > alter table fruits add constarint primary key(id);
+ERROR: 1064: You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'primary key(id)' at line 1
+ MySQL  localhost:33060+ ssl  practice_aug  SQL > alter table fruits add constraint primary key(id);
+Query OK, 0 rows affected (0.1316 sec)
+
+Records: 0  Duplicates: 0  Warnings: 0
+ MySQL  localhost:33060+ ssl  practice_aug  SQL > alter table fruits add constraint id auto_increment
+                                               -> ;
+ERROR: 1064: You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'auto_increment' at line 1
+ MySQL  localhost:33060+ ssl  practice_aug  SQL > alter table fruits add constrant id auto_increment ;
+ERROR: 1064: You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'id auto_increment' at line 1
+ MySQL  localhost:33060+ ssl  practice_aug  SQL > ALTER TABLE fruits
+                                               -> MODIFY id INT NOT NULL AUTO_INCREMENT PRIMARY KEY;
+ERROR: 1068: Multiple primary key defined
+ MySQL  localhost:33060+ ssl  practice_aug  SQL > ALTER TABLE fruits DROP PRIMARY KEY;
+Query OK, 3 rows affected (0.0906 sec)
+
+Records: 3  Duplicates: 0  Warnings: 0
+ MySQL  localhost:33060+ ssl  practice_aug  SQL > ALTER TABLE fruits  MODIFY id INT NOT NULL AUTO_INCREMENT PRIMARY KEY;
+Query OK, 3 rows affected (0.0911 sec)
+
+Records: 3  Duplicates: 0  Warnings: 0
+ MySQL  localhost:33060+ ssl  practice_aug  SQL > desc fruits;
++--------------+--------------+------+-----+---------+----------------+
+| Field        | Type         | Null | Key | Default | Extra          |
++--------------+--------------+------+-----+---------+----------------+
+| id           | int          | NO   | PRI | NULL    | auto_increment |
+| name         | varchar(15)  | YES  |     | NULL    |                |
+| colour       | varchar(10)  | YES  |     | NULL    |                |
+| weight       | decimal(6,3) | YES  |     | NULL    |                |
+| citrus_fruit | tinyint(1)   | YES  |     | NULL    |                |
+| seeds        | varchar(3)   | YES  |     | NULL    |                |
++--------------+--------------+------+-----+---------+----------------+
+6 rows in set (0.0043 sec)
+ MySQL  localhost:33060+ ssl  practice_aug  SQL > CREATE TABLE orders (
+                                               ->     order_id INT AUTO_INCREMENT PRIMARY KEY,
+                                               ->     fruit_id INT NOT NULL,
+                                               ->     quantity INT NOT NULL,
+                                               ->     order_date DATE,
+                                               ->     FOREIGN KEY (fruit_id) REFERENCES fruits(id)
+                                               -> );
+Query OK, 0 rows affected (0.0604 sec)
+ MySQL  localhost:33060+ ssl  practice_aug  SQL > show create table orders\g
++--------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| Table  | Create Table
+
+
+
+    |
++--------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| orders | CREATE TABLE `orders` (
+  `order_id` int NOT NULL AUTO_INCREMENT,
+  `fruit_id` int NOT NULL,
+  `quantity` int NOT NULL,
+  `order_date` date DEFAULT NULL,
+  PRIMARY KEY (`order_id`),
+  KEY `fruit_id` (`fruit_id`),
+  CONSTRAINT `orders_ibfk_1` FOREIGN KEY (`fruit_id`) REFERENCES `fruits` (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci |
++--------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+1 row in set (0.0066 sec)
+ MySQL  localhost:33060+ ssl  practice_aug  SQL > alter table fruits drop constraint orders_ibfk_1;
+ERROR: 3940: Constraint 'orders_ibfk_1' does not exist.
+ MySQL  localhost:33060+ ssl  practice_aug  SQL > alter table fruits drop co orders_ibfk_1;
+ERROR: 1064: You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'orders_ibfk_1' at line 1
+ MySQL  localhost:33060+ ssl  practice_aug  SQL > alter table orders drop constraint orders_ibfk_1;
+Query OK, 0 rows affected (0.0199 sec)
+
+Records: 0  Duplicates: 0  Warnings: 0
+ MySQL  localhost:33060+ ssl  practice_aug  SQL > alter table orders add constraint fk_orderid foreign key(fruit_id) references fruits(id);
+Query OK, 0 rows affected (0.1352 sec)
+
+Records: 0  Duplicates: 0  Warnings: 0
+ MySQL  localhost:33060+ ssl  practice_aug  SQL > desc orders;
++------------+------+------+-----+---------+----------------+
+| Field      | Type | Null | Key | Default | Extra          |
++------------+------+------+-----+---------+----------------+
+| order_id   | int  | NO   | PRI | NULL    | auto_increment |
+| fruit_id   | int  | NO   | MUL | NULL    |                |
+| quantity   | int  | NO   |     | NULL    |                |
+| order_date | date | YES  |     | NULL    |                |
++------------+------+------+-----+---------+----------------+
+4 rows in set (0.0046 sec)
+ MySQL  localhost:33060+ ssl  practice_aug  SQL >
+
+25 Aug 2025
+
+ select ename,(select sum(sal) from emp) ad total from emp;
+ERROR: 1064: You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'total from emp' at line 1
+ MySQL  localhost:33060+ ssl  practice_aug  SQL > select ename,(select sum(sal) from emp) as total from emp;
++--------+----------+
+| ename  | total    |
++--------+----------+
+| SMITH  | 29025.00 |
+| ALLEN  | 29025.00 |
+| WARD   | 29025.00 |
+| JONES  | 29025.00 |
+| MARTIN | 29025.00 |
+| BLAKE  | 29025.00 |
+| CLARK  | 29025.00 |
+| SCOTT  | 29025.00 |
+| KING   | 29025.00 |
+| TURNER | 29025.00 |
+| ADAMS  | 29025.00 |
+| JAMES  | 29025.00 |
+| FORD   | 29025.00 |
+| MILLER | 29025.00 |
++--------+----------+
+14 rows in set (0.0027 sec)
+ MySQL  localhost:33060+ ssl  practice_aug  SQL >  select ename from
+                                               -> (select ename,rank() over (order bysal desc) as rnk from emp)
+                                               -> as t where rank=3;
+ERROR: 1064: You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'bysal desc) as rnk from emp)
+as t where rank=3' at line 2
+ MySQL  localhost:33060+ ssl  practice_aug  SQL > select ename from (select ename,rank() over (order by sal desc) as rnk from emp) as t where rank=3;
+ERROR: 1064: You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '=3' at line 1
+ MySQL  localhost:33060+ ssl  practice_aug  SQL > select ename from (select ename,rank() over (order by sal desc) as rnk from emp) as t where rnk = 3;
+Empty set (0.0048 sec)
+ MySQL  localhost:33060+ ssl  practice_aug  SQL > select ename from (select ename,rank() over (order by sal desc) as rnk from emp) as t where rnk = 2;
++-------+
+| ename |
++-------+
+| SCOTT |
+| FORD  |
++-------+
+2 rows in set (0.0013 sec)
+ MySQL  localhost:33060+ ssl  practice_aug  SQL > create table ecopy1(empno int, ename varchar(20), deptno int);
+Query OK, 0 rows affected (0.0577 sec)
+ MySQL  localhost:33060+ ssl  practice_aug  SQL >  insert into ecopy1(empno, ename, deptno) select empno,ename,deptno where deptno=20;
+ERROR: 1054: Unknown column 'empno' in 'field list'
+ MySQL  localhost:33060+ ssl  practice_aug  SQL > select * from emp;
++-------+--------+-----------+------+------------+---------+---------+--------+
+| empno | ename  | job       | mgr  | hiredate   | sal     | comm    | deptno |
++-------+--------+-----------+------+------------+---------+---------+--------+
+|  7369 | SMITH  | CLERK     | 7902 | 1980-12-17 |  800.00 |    NULL |     20 |
+|  7499 | ALLEN  | SALESMAN  | 7698 | 1981-02-20 | 1600.00 |  300.00 |     30 |
+|  7521 | WARD   | SALESMAN  | 7698 | 1981-02-22 | 1250.00 |  500.00 |     30 |
+|  7566 | JONES  | MANAGER   | 7839 | 1981-04-02 | 2975.00 |    NULL |     20 |
+|  7654 | MARTIN | SALESMAN  | 7698 | 1981-09-28 | 1250.00 | 1400.00 |     30 |
+|  7698 | BLAKE  | MANAGER   | 7839 | 1981-05-01 | 2850.00 |    NULL |     30 |
+|  7782 | CLARK  | MANAGER   | 7839 | 1981-06-09 | 2450.00 |    NULL |     10 |
+|  7788 | SCOTT  | ANALYST   | 7566 | 1982-12-09 | 3000.00 |    NULL |     20 |
+|  7839 | KING   | PRESIDENT | NULL | 1981-11-17 | 5000.00 |    NULL |     10 |
+|  7844 | TURNER | SALESMAN  | 7698 | 1981-09-08 | 1500.00 |    0.00 |     30 |
+|  7876 | ADAMS  | CLERK     | 7788 | 1983-01-12 | 1100.00 |    NULL |     20 |
+|  7900 | JAMES  | CLERK     | 7698 | 1981-12-03 |  950.00 |    NULL |     30 |
+|  7902 | FORD   | ANALYST   | 7566 | 1981-12-03 | 3000.00 |    NULL |     20 |
+|  7934 | MILLER | CLERK     | 7782 | 1982-01-23 | 1300.00 |    NULL |     10 |
++-------+--------+-----------+------+------------+---------+---------+--------+
+14 rows in set (0.0008 sec)
+ MySQL  localhost:33060+ ssl  practice_aug  SQL > insert into ecopy1(empno, ename, deptno) select empno,ename,deptno where deptno=20 from emp;
+ERROR: 1064: You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'from emp' at line 1
+ MySQL  localhost:33060+ ssl  practice_aug  SQL > update emp set sal=sal+500 where ename='smith';
+Query OK, 1 row affected (0.0094 sec)
+
+Rows matched: 1  Changed: 1  Warnings: 0
+ MySQL  localhost:33060+ ssl  practice_aug  SQL > update emp set sal=sal+500 where ename=(select ename from (select ename from emp where ename='ford')as t);
+Query OK, 1 row affected (0.0087 sec)
+
+Rows matched: 1  Changed: 1  Warnings: 0
+ MySQL  localhost:33060+ ssl  practice_aug  SQL > select * from emp;
++-------+--------+-----------+------+------------+---------+---------+--------+
+| empno | ename  | job       | mgr  | hiredate   | sal     | comm    | deptno |
++-------+--------+-----------+------+------------+---------+---------+--------+
+|  7369 | SMITH  | CLERK     | 7902 | 1980-12-17 | 1300.00 |    NULL |     20 |
+|  7499 | ALLEN  | SALESMAN  | 7698 | 1981-02-20 | 1600.00 |  300.00 |     30 |
+|  7521 | WARD   | SALESMAN  | 7698 | 1981-02-22 | 1250.00 |  500.00 |     30 |
+|  7566 | JONES  | MANAGER   | 7839 | 1981-04-02 | 2975.00 |    NULL |     20 |
+|  7654 | MARTIN | SALESMAN  | 7698 | 1981-09-28 | 1250.00 | 1400.00 |     30 |
+|  7698 | BLAKE  | MANAGER   | 7839 | 1981-05-01 | 2850.00 |    NULL |     30 |
+|  7782 | CLARK  | MANAGER   | 7839 | 1981-06-09 | 2450.00 |    NULL |     10 |
+|  7788 | SCOTT  | ANALYST   | 7566 | 1982-12-09 | 3000.00 |    NULL |     20 |
+|  7839 | KING   | PRESIDENT | NULL | 1981-11-17 | 5000.00 |    NULL |     10 |
+|  7844 | TURNER | SALESMAN  | 7698 | 1981-09-08 | 1500.00 |    0.00 |     30 |
+|  7876 | ADAMS  | CLERK     | 7788 | 1983-01-12 | 1100.00 |    NULL |     20 |
+|  7900 | JAMES  | CLERK     | 7698 | 1981-12-03 |  950.00 |    NULL |     30 |
+|  7902 | FORD   | ANALYST   | 7566 | 1981-12-03 | 3500.00 |    NULL |     20 |
+|  7934 | MILLER | CLERK     | 7782 | 1982-01-23 | 1300.00 |    NULL |     10 |
++-------+--------+-----------+------+------------+---------+---------+--------+
+14 rows in set (0.0011 sec)
+ MySQL  localhost:33060+ ssl  practice_aug  SQL > select deptno, avg(sal) from emp group by deptno having avg(sal)>(select avg(sal) from emp);
++--------+-------------+
+| deptno | avg(sal)    |
++--------+-------------+
+|     10 | 2916.666667 |
+|     20 | 2375.000000 |
++--------+-------------+
+2 rows in set (0.0021 sec)
+ MySQL  localhost:33060+ ssl  practice_aug  SQL > select deptno, avg(sal) from emp group by deptno having avg(sal)>(select sal from emp);
+ERROR: 1242: Subquery returns more than 1 row
+ MySQL  localhost:33060+ ssl  practice_aug  SQL > select ename,hire_date from emp e where hire_date>(select max(hire_date) from emp e where deptno= e.deptno);
+ERROR: 1054: Unknown column 'hire_date' in 'field list'
+ MySQL  localhost:33060+ ssl  practice_aug  SQL > select ename,hire_date from emp e where hiredate>(select max(hiredate) from emp e where deptno= e.deptno);
+ERROR: 1054: Unknown column 'hire_date' in 'field list'
+ MySQL  localhost:33060+ ssl  practice_aug  SQL > select ename,hiredate from emp e where hiredate>(select max(hiredate) from emp e where deptno= e.deptno);
+Empty set (0.0014 sec)
+ MySQL  localhost:33060+ ssl  practice_aug  SQL > select ename,hiredate from emp e where hiredate=(select max(hiredate) from emp e where deptno= e.deptno);
++-------+------------+
+| ename | hiredate   |
++-------+------------+
+| ADAMS | 1983-01-12 |
++-------+------------+
+1 row in set (0.0011 sec)
+ MySQL  localhost:33060+ ssl  practice_aug  SQL > select ename,hiredate from emp e where hiredate<(select max(hiredate) from emp e where deptno= e.deptno);
++--------+------------+
+| ename  | hiredate   |
++--------+------------+
+| SMITH  | 1980-12-17 |
+| ALLEN  | 1981-02-20 |
+| WARD   | 1981-02-22 |
+| JONES  | 1981-04-02 |
+| MARTIN | 1981-09-28 |
+| BLAKE  | 1981-05-01 |
+| CLARK  | 1981-06-09 |
+| SCOTT  | 1982-12-09 |
+| KING   | 1981-11-17 |
+| TURNER | 1981-09-08 |
+| JAMES  | 1981-12-03 |
+| FORD   | 1981-12-03 |
+| MILLER | 1982-01-23 |
++--------+------------+
+13 rows in set (0.0013 sec)
+ MySQL  localhost:33060+ ssl  practice_aug  SQL > select ename , sal from emp order by sal desc;
++--------+---------+
+| ename  | sal     |
++--------+---------+
+| KING   | 5000.00 |
+| FORD   | 3500.00 |
+| SCOTT  | 3000.00 |
+| JONES  | 2975.00 |
+| BLAKE  | 2850.00 |
+| CLARK  | 2450.00 |
+| ALLEN  | 1600.00 |
+| TURNER | 1500.00 |
+| SMITH  | 1300.00 |
+| MILLER | 1300.00 |
+| WARD   | 1250.00 |
+| MARTIN | 1250.00 |
+| ADAMS  | 1100.00 |
+| JAMES  |  950.00 |
++--------+---------+
+14 rows in set (0.0017 sec)
+ MySQL  localhost:33060+ ssl  practice_aug  SQL > select ename , sal from emp where sal=(select max(sal) from emp<(select max(sal) from emp);
+ERROR: 1064: You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '<(select max(sal) from emp)' at line 1
+ MySQL  localhost:33060+ ssl  practice_aug  SQL > select ename , sal from emp where sal=(select max(sal) from emp where sal<(select max(sal) from emp);
+ERROR: 1064: You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '' at line 1
+ MySQL  localhost:33060+ ssl  practice_aug  SQL > select ename , sal from emp where sal=(select max(sal) from emp where sal<(select max(sal) from emp));
++-------+---------+
+| ename | sal     |
++-------+---------+
+| FORD  | 3500.00 |
++-------+---------+
+1 row in set (0.0017 sec)
+ MySQL  localhost:33060+ ssl  practice_aug  SQL > select ename , sal from emp order by sal desc limit 1 offset 1;
++-------+---------+
+| ename | sal     |
++-------+---------+
+| FORD  | 3500.00 |
++-------+---------+
+1 row in set (0.0010 sec)
